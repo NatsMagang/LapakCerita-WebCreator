@@ -1,7 +1,14 @@
 
+
+"use strict";
+
+// ==============================
+// GLOBAL STATE
+// ==============================
+
 const toast = document.getElementById("toast");
 
-let toastTimer;
+let toastTimer = null;
 let currentSession = null;
 let sessionReady = false;
 let authSubscription = null;
@@ -33,12 +40,12 @@ const category = document.getElementById("categoryFilter");
 function filterFiles() {
   if (!search || !category) return;
 
-  const q = search.value.toLowerCase().trim();
+  const query = search.value.toLowerCase().trim();
 
   document.querySelectorAll(".file-card").forEach((card) => {
     const matchesText =
-      (card.dataset.search || "").toLowerCase().includes(q) ||
-      card.textContent.toLowerCase().includes(q);
+      (card.dataset.search || "").toLowerCase().includes(query) ||
+      card.textContent.toLowerCase().includes(query);
 
     const matchesCategory =
       category.value === "all" ||
@@ -125,6 +132,7 @@ async function initializeAuth() {
   ) {
     sessionReady = true;
     updateAccessUI(null);
+    console.warn("Supabase Auth belum dikonfigurasi.");
     return;
   }
 
@@ -139,12 +147,14 @@ async function initializeAuth() {
     sessionReady = true;
   }
 
+  // Listen for login/logout changes
   const subscription =
     window.LapakAuth.onAuthStateChange((event, session) => {
       updateAccessUI(session);
     });
 
-  authSubscription = subscription?.data?.subscription || null;
+  authSubscription =
+    subscription?.data?.subscription || null;
 }
 
 // ==============================
@@ -152,11 +162,17 @@ async function initializeAuth() {
 // ==============================
 
 function redirectToLogin(storagePath) {
-  const next = new URL("index.html", window.location.href);
+  const next = new URL(
+    "index.html",
+    window.location.href
+  );
 
   next.searchParams.set("download", storagePath);
 
-  const loginUrl = new URL("login.html", window.location.href);
+  const loginUrl = new URL(
+    "login.html",
+    window.location.href
+  );
 
   loginUrl.searchParams.set(
     "next",
@@ -172,19 +188,22 @@ function redirectToLogin(storagePath) {
 
 async function startDownload(link) {
   const storagePath = link.dataset.storagePath;
+  const fileName = link.dataset.fileName || "";
 
   if (!storagePath) {
     notify("Lokasi file belum dikonfigurasi.");
     return;
   }
 
-  // Tunggu pemeriksaan session selesai
+  if (link.dataset.busy === "true") {
+    return;
+  }
+
   if (!sessionReady) {
     notify("Sedang memeriksa akun. Tunggu sebentar...");
     return;
   }
 
-  // Pengunjung wajib login
   if (!currentSession) {
     redirectToLogin(storagePath);
     return;
@@ -198,10 +217,12 @@ async function startDownload(link) {
     return;
   }
 
+  link.dataset.busy = "true";
   link.classList.add("is-loading");
+  link.setAttribute("aria-busy", "true");
 
   try {
-    // Periksa ulang session sebelum membuat signed URL
+    // Check session again before download
     const session = await window.LapakAuth.getSession();
 
     if (!session) {
@@ -210,19 +231,28 @@ async function startDownload(link) {
       return;
     }
 
-    // Membuat signed URL privat selama 60 detik
+    updateAccessUI(session);
+
+    // Generate signed URL (60 seconds)
     const signedUrl =
-      await window.LapakAuth.createDownloadUrl(storagePath);
+      await window.LapakAuth.createDownloadUrl(
+        storagePath,
+        fileName
+      );
 
     if (!signedUrl) {
       throw new Error("Signed URL tidak tersedia.");
     }
 
+    // Trigger browser download
     const downloadLink = document.createElement("a");
 
     downloadLink.href = signedUrl;
-    downloadLink.download = link.dataset.fileName || "";
     downloadLink.rel = "noopener";
+
+    if (fileName) {
+      downloadLink.download = fileName;
+    }
 
     document.body.appendChild(downloadLink);
     downloadLink.click();
@@ -237,7 +267,9 @@ async function startDownload(link) {
       "Download gagal. Periksa file dan Storage Policy."
     );
   } finally {
+    link.dataset.busy = "false";
     link.classList.remove("is-loading");
+    link.removeAttribute("aria-busy");
   }
 }
 
@@ -257,7 +289,10 @@ document.querySelectorAll(".gated-download").forEach((link) => {
 // ==============================
 
 logoutBtn?.addEventListener("click", async () => {
-  if (!window.LapakAuth) return;
+  if (!window.LapakAuth || !window.LapakAuth.isConfigured()) {
+    notify("Supabase belum dikonfigurasi.");
+    return;
+  }
 
   logoutBtn.disabled = true;
 
@@ -270,7 +305,9 @@ logoutBtn?.addEventListener("click", async () => {
   } catch (error) {
     console.error("Logout error:", error);
 
-    notify(error.message || "Tidak bisa keluar. Coba lagi.");
+    notify(
+      error.message || "Tidak bisa keluar. Coba lagi."
+    );
   } finally {
     logoutBtn.disabled = false;
   }
@@ -303,10 +340,13 @@ if (requestedDownload) {
     });
 
     setTimeout(() => {
-      notify("Login berhasil. Tekan Download file untuk melanjutkan.");
+      notify(
+        "Login berhasil. Tekan Download file untuk melanjutkan."
+      );
     }, 500);
   }
 
+  // Remove download parameter from address bar
   history.replaceState(
     {},
     document.title,
@@ -323,7 +363,9 @@ document.querySelectorAll(".social-card").forEach((card) => {
     if (card.getAttribute("href") === "#") {
       event.preventDefault();
 
-      notify("Tambahkan link akun sosial mediamu di index.html.");
+      notify(
+        "Tambahkan link akun sosial mediamu di index.html."
+      );
     }
   });
 });
