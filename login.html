@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#202318">
+  <meta name="description" content="Masuk ke LapakCerita untuk membuka akses download dan fitur khusus.">
+  <title>Login — LapakCerita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+  <div class="ambient ambient-pink"></div><div class="ambient ambient-blue"></div>
+  <main class="auth-shell">
+    <header class="auth-topbar">
+      <a class="brand" href="index.html"><img class="brand-image" src="assets/lapakcerita-logo.png" alt="LapakCerita"></a>
+      <a class="back-home" href="index.html"><span>←</span> Kembali ke halaman utama</a>
+    </header>
+    <section class="auth-layout">
+      <div class="auth-story">
+        <p class="eyebrow"><span class="line"></span> MEMBERS AREA · LAPAKCERITA</p>
+        <h1>Unlock your<br><span class="gradient-text">creative archive.</span></h1>
+        <p class="auth-story-copy">Jelajahi halaman utama sebagai pengunjung. Kalau ingin mengunduh file dan membuka akses khusus, masuk atau buat akun gratis.</p>
+        <div class="auth-benefits">
+          <div><span class="benefit-icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 19v2h16v-2"></path></svg></span><span><strong>Private downloads</strong><small>Akses file project dan resource.</small></span></div>
+          <div><span class="benefit-icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7z"></path><path d="m9 12 2 2 4-4"></path></svg></span><span><strong>Member access</strong><small>Area khusus untuk pengguna terdaftar.</small></span></div>
+        </div>
+        <div class="auth-art"><div class="auth-art-orbit"></div><span class="auth-art-kicker">LAPAKCERITA DIGITAL WORLD</span><strong>LC<span>.</span></strong><span class="auth-art-caption">CREATE · SHARE · EXPLORE</span></div>
+      </div>
+      <div class="auth-card">
+        <div class="auth-card-heading">
+          <span class="auth-card-icon"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 1 1 8 0v3"></path></svg></span>
+          <p class="eyebrow">WELCOME TO LAPAKCERITA</p>
+          <h2 id="authTitle">Welcome back.</h2>
+          <p id="authSubtitle">Masuk untuk membuka akses download.</p>
+        </div>
+        <div class="auth-tabs" role="tablist" aria-label="Jenis autentikasi">
+          <button class="auth-tab active" id="signInTab" type="button" role="tab" aria-selected="true">Masuk</button>
+          <button class="auth-tab" id="signUpTab" type="button" role="tab" aria-selected="false">Buat akun</button>
+        </div>
+        <form id="authForm" novalidate>
+          <label class="auth-field" id="nameField" hidden><span>Nama tampilan</span><input id="displayName" type="text" placeholder="Nama kamu" autocomplete="name"></label>
+          <label class="auth-field"><span>Email</span><input id="email" type="email" placeholder="nama@email.com" autocomplete="email" required></label>
+          <label class="auth-field"><span>Password</span><input id="password" type="password" placeholder="Minimal 6 karakter" autocomplete="current-password" minlength="6" required></label>
+          <button class="auth-submit" id="submitAuth" type="submit">Masuk ke akun <span>↗</span></button>
+        </form>
+        <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+        <div class="auth-divider"><span>ATAU</span></div>
+        <a class="guest-link" href="index.html">Lanjut sebagai pengunjung <span>→</span></a>
+        <p class="auth-footnote">Halaman utama dan sosial media tetap bisa diakses tanpa akun.</p>
+      </div>
+    </section>
+    <footer class="auth-footer"><span>© 2026 LAPAKCERITA</span><span>MEMBER ACCESS · OPTIONAL LOGIN</span></footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth-config.js"></script>
+  <script src="auth.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>
