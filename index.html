@@ -1,150 +1,103 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#202318">
+  <meta name="description" content="LapakCerita — downloads, social media, and support the creator.">
+  <title>LapakCerita — Creator Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-pink"></div><div class="ambient ambient-blue"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#home"><img class="brand-image" src="assets/lapakcerita-logo.png" alt="LapakCerita"></a>
+      <div class="top-right">
+        <span class="online"><i></i> CREATOR HUB</span>
+        <a class="auth-nav" id="authNav" href="login.html"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><path d="m10 17 5-5-5-5M15 12H3"></path></svg> Masuk</a>
+        <button class="logout-nav" id="logoutBtn" type="button" hidden>Keluar</button>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+      </div>
+    </header>
 
-<div class="download-grid" id="downloadGrid">
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="line"></span> WELCOME TO MY LITTLE CORNER</p>
+        <h1>Ideas become<br><span class="gradient-text">something real.</span></h1>
+        <p class="intro">Tempat kumpulan karya, file digital, dan semua platform sosialku. Explore, download, atau support karya yang kubuat.</p>
+        <div class="hero-actions"><a class="primary-btn" href="#downloads">Explore downloads <span>↘</span></a><a class="text-btn" href="#socials">Find my socials ↗</a></div>
+      </div>
+      <div class="hero-art" aria-label="LapakCerita creator hub artwork">
+        <div class="sun"></div><div class="palm palm-left">♧</div><div class="palm palm-right">♧</div>
+        <div class="art-label"><small>CREATIVE ARCHIVE</small><strong>LC<span>.</span></strong><small>EST. 2026 · DIGITAL WORLD</small></div>
+        <div class="art-orbit"></div><div class="art-glow"></div>
+        <div class="floating-tag tag-top">✦ CREATE</div><div class="floating-tag tag-bottom">DOWNLOAD / SHARE / SUPPORT</div>
+      </div>
+    </section>
 
-  <!-- ANIMATION STORIES -->
-  <article class="file-card"
-    data-category="project"
-    data-search="animationstories skill enchanced animation stories">
+    <section class="quick-stats">
+      <div><strong>01</strong><span>Digital downloads</span></div><div><strong>02</strong><span>Social platforms</span></div><div><strong>03</strong><span>Support my work</span></div>
+    </section>
 
-    <div class="file-top">
-      <span class="file-icon violet">
-        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9z"></path>
-        </svg>
-      </span>
-      <span class="file-type">ANIMATION TOOL</span>
-    </div>
+    <section class="section" id="downloads">
+      <div class="section-head"><div><p class="eyebrow">THE DIGITAL SHELF · 01</p><h2>File <span class="gradient-text">downloads.</span></h2><p class="section-desc">Kumpulan resource dan project yang bisa kamu ambil.</p></div><span class="section-index">01 / 03</span></div>
+      <div class="toolbar"><label class="search"><svg class="ui-icon search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><input id="fileSearch" type="search" placeholder="Cari file atau kategori..."></label><select id="categoryFilter" aria-label="Filter kategori"><option value="all">All categories</option><option value="project">Project</option><option value="preset">Preset</option><option value="resource">Resource</option><option value="other">Other</option></select></div>
+      <div class="access-banner" id="accessBanner">
+        <span class="access-lock"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 1 1 8 0v3"></path></svg></span>
+        <span class="access-copy"><strong id="accessTitle">Download area terkunci</strong><small id="accessText">Masuk atau buat akun gratis untuk membuka akses unduhan.</small></span>
+        <a class="access-action" id="accessAction" href="login.html">Login untuk akses <span>↗</span></a>
+      </div>
+      <div class="download-grid" id="downloadGrid">
+        <article class="file-card" data-category="project" data-search="ui lyric video project template html css">
+          <div class="file-top"><span class="file-icon pink"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h10l6 6v12H4z"></path><path d="M14 3v6h6M8 14h8M8 18h8"></path></svg></span><span class="file-type">PROJECT</span></div><h3>UI Lyric Video Template</h3><p>Template project untuk membuat video lirik bergaya interface aplikasi.</p><div class="file-meta"><span>HTML / CSS</span><span>● PRIVATE ACCESS</span></div><a class="download-btn gated-download" href="#" data-storage-path="ui-lyric-video-template.zip" data-file-name="UI Lyric Video Template">
+            <svg class="ui-icon download-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 19v2h16v-2"></path></svg>
+            <span class="download-action-label">Login untuk download</span><span class="download-arrow">↗</span>
+          </a>
+        </article>
+        <article class="file-card" data-category="resource" data-search="shader graphics unreal engine resource">
+          <div class="file-top"><span class="file-icon cyan"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7z"></path><path d="m3 7 9 5 9-5M12 12v10"></path></svg></span><span class="file-type">RESOURCE</span></div><h3>Visual Shader Pack</h3><p>Tempat untuk membagikan shader, material, dan resource visual.</p><div class="file-meta"><span>ZIP / SOURCE</span><span>● PRIVATE ACCESS</span></div><a class="download-btn gated-download" href="#" data-storage-path="visual-shader-pack.zip" data-file-name="Visual Shader Pack">
+            <svg class="ui-icon download-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 19v2h16v-2"></path></svg>
+            <span class="download-action-label">Login untuk download</span><span class="download-arrow">↗</span>
+          </a>
+        </article>
+        <article class="file-card" data-category="preset" data-search="editing preset color grading">
+          <div class="file-top"><span class="file-icon violet"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8zM19 16l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"></path></svg></span><span class="file-type">PRESET</span></div><h3>Color Grading Presets</h3><p>Preset warna untuk eksperimen visual dan editing konten.</p><div class="file-meta"><span>PRESET PACK</span><span>● PRIVATE ACCESS</span></div><a class="download-btn gated-download" href="#" data-storage-path="color-grading-presets.zip" data-file-name="Color Grading Presets">
+            <svg class="ui-icon download-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 19v2h16v-2"></path></svg>
+            <span class="download-action-label">Login untuk download</span><span class="download-arrow">↗</span>
+          </a>
+        </article>
+      </div>
+      <p class="hint">Unduhan tersedia untuk pengguna yang sudah login. File privat dikelola melalui Supabase Storage.</p>
+    </section>
 
-    <h3>AnimationStories Skill Enchanced</h3>
+    <section class="social-section section" id="socials">
+      <div class="section-head"><div><p class="eyebrow">AROUND THE INTERNET · 02</p><h2>Find me <span class="gradient-text">outside.</span></h2><p class="section-desc">Follow untuk update karya, video, dan project terbaru.</p></div><span class="section-index">02 / 03</span></div>
+      <div class="social-grid">
+        <a class="social-card youtube" href="https://youtube.com/@lapakcerita2?si=D4XdRPJ48kyWB75F" target="_blank" rel="noopener noreferrer"><span class="social-symbol"><img src="assets/youtube-logo.png" alt="" class="platform-logo youtube-logo"></span><span><strong>YouTube</strong><small>@lapakcerita2</small></span><b>↗</b></a>
+        <a class="social-card tiktok" href="https://www.tiktok.com/@lapakcerita2" target="_blank" rel="noopener noreferrer"><span class="social-symbol"><img src="assets/tiktok-logo.png" alt="" class="platform-logo tiktok-logo"></span><span><strong>TikTok</strong><small>@lapakcerita2</small></span><b>↗</b></a>
+        <a class="social-card instagram" href="#" target="_blank" rel="noopener"><span class="social-symbol"><svg class="platform-svg instagram-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1"></circle></svg></span><span><strong>Instagram</strong><small>@your-username</small></span><b>↗</b></a>
+        <a class="social-card discord" href="#" target="_blank" rel="noopener"><span class="social-symbol"><svg class="platform-svg discord-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6.5c3.3-1.5 6.7-1.5 10 0 1.4 2 2.2 4.4 2.4 7-2 2.1-4.1 3.2-6.4 3.6l-.8-1.3c.8-.2 1.5-.5 2.1-.9-1.5.7-3 .9-4.6.9s-3.1-.2-4.6-.9c.6.4 1.3.7 2.1.9l-.8 1.3C4.1 16.7 2 15.6 0 13.5c.2-2.6 1-5 2.4-7z" transform="translate(2 0)"></path><circle cx="9" cy="11" r="1"></circle><circle cx="15" cy="11" r="1"></circle></svg></span><span><strong>Discord</strong><small>Join the community</small></span><b>↗</b></a>
+      </div>
+      <p class="hint">Ganti tanda <code>#</code> dan username contoh dengan link akunmu sendiri.</p>
+    </section>
 
-    <p>AnimationStories Skill Enchanced. Download melalui penyimpanan eksternal.</p>
+    <section class="donation-section section" id="support">
+      <div class="donation-panel">
+        <div class="donation-copy"><p class="eyebrow">KEEP THE IDEAS ALIVE · 03</p><h2>Enjoyed my work?<br><span class="gradient-text">Fuel the next one.</span></h2><p>Dukunganmu membantu proses pembuatan karya, eksperimen, dan project baru. Tidak wajib — apresiasi dan feedback juga berarti.</p><a class="support-btn" href="https://saweria.co/LapakCerita2" id="donateBtn" target="_blank" rel="noopener noreferrer"><img src="assets/saweria-logo.png" alt="" class="saweria-button-logo"> Support via Saweria <span>↗</span></a><small class="donate-note">Terima kasih sudah mendukung LapakCerita!</small></div>
+        <div class="donation-visual"><div class="donation-ring ring-one"></div><div class="donation-ring ring-two"></div><img class="saweria-logo" src="assets/saweria-logo.png" alt="Saweria"><span class="spark spark-one">✦</span><span class="spark spark-two">✧</span><span class="donation-caption">THANKS FOR<br>BEING HERE</span></div>
+      </div>
+    </section>
 
-    <div class="file-meta">
-      <span>EXTERNAL FILE</span>
-      <span>● AVAILABLE</span>
-    </div>
-
-    <a class="download-btn gated-download"
-       href="https://zdrive.to/QN9mEeBym6dW"
-       data-external="true"
-       data-file-name="AnimationStories Skill Enchanced"
-       target="_blank"
-       rel="noopener noreferrer">
-
-      <svg class="ui-icon download-icon" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 3v12m-5-5 5 5 5-5M4 19v2h16v-2"></path>
-      </svg>
-
-      <span class="download-action-label">Download Now</span>
-      <span class="download-arrow">↗</span>
-    </a>
-  </article>
-
-  <!-- UI LYRIC VIDEO -->
-  <article class="file-card"
-    data-category="project"
-    data-search="ui lyric video project template html css">
-
-    <div class="file-top">
-      <span class="file-icon pink">
-        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 3h10l6 6v12H4z"></path>
-          <path d="M14 3v6h6M8 14h8M8 18h8"></path>
-        </svg>
-      </span>
-      <span class="file-type">PROJECT</span>
-    </div>
-
-    <h3>UI Lyric Video Template</h3>
-    <p>Template project untuk membuat video lirik bergaya interface aplikasi.</p>
-
-    <div class="file-meta">
-      <span>HTML / CSS</span>
-      <span>● PRIVATE ACCESS</span>
-    </div>
-
-    <a class="download-btn gated-download"
-       href="#"
-       data-storage-path="ui-lyric-video-template.zip"
-       data-file-name="UI Lyric Video Template">
-
-      <svg class="ui-icon download-icon" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 3v12m-5-5 5 5 5-5M4 19v2h16v-2"></path>
-      </svg>
-      <span class="download-action-label">Login untuk download</span>
-      <span class="download-arrow">↗</span>
-    </a>
-  </article>
-
-  <!-- SHADER PACK -->
-  <article class="file-card"
-    data-category="resource"
-    data-search="shader graphics unreal engine resource">
-
-    <div class="file-top">
-      <span class="file-icon cyan">
-        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="m12 2 9 5v10l-9 5-9-5V7z"></path>
-          <path d="m3 7 9 5 9-5M12 12v10"></path>
-        </svg>
-      </span>
-      <span class="file-type">RESOURCE</span>
-    </div>
-
-    <h3>Visual Shader Pack</h3>
-    <p>Tempat untuk membagikan shader, material, dan resource visual.</p>
-
-    <div class="file-meta">
-      <span>ZIP / SOURCE</span>
-      <span>● PRIVATE ACCESS</span>
-    </div>
-
-    <a class="download-btn gated-download"
-       href="#"
-       data-storage-path="visual-shader-pack.zip"
-       data-file-name="Visual Shader Pack">
-
-      <svg class="ui-icon download-icon" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 3v12m-5-5 5 5 5-5M4 19v2h16v-2"></path>
-      </svg>
-      <span class="download-action-label">Login untuk download</span>
-      <span class="download-arrow">↗</span>
-    </a>
-  </article>
-
-  <!-- COLOR PRESETS -->
-  <article class="file-card"
-    data-category="preset"
-    data-search="editing preset color grading">
-
-    <div class="file-top">
-      <span class="file-icon violet">
-        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"></path>
-        </svg>
-      </span>
-      <span class="file-type">PRESET</span>
-    </div>
-
-    <h3>Color Grading Presets</h3>
-    <p>Preset warna untuk eksperimen visual dan editing konten.</p>
-
-    <div class="file-meta">
-      <span>PRESET PACK</span>
-      <span>● PRIVATE ACCESS</span>
-    </div>
-
-    <a class="download-btn gated-download"
-       href="#"
-       data-storage-path="color-grading-presets.zip"
-       data-file-name="Color Grading Presets">
-
-      <svg class="ui-icon download-icon" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 3v12m-5-5 5 5 5-5M4 19v2h16v-2"></path>
-      </svg>
-      <span class="download-action-label">Login untuk download</span>
-      <span class="download-arrow">↗</span>
-    </a>
-  </article>
-
-</div>
+    <footer><a class="brand footer-brand" href="#home"><img class="brand-image footer-logo-image" src="assets/lapakcerita-logo.png" alt="LapakCerita"></a><p>Made with creativity, caffeine & curiosity.</p><span class="copyright">© 2026 LAPAKCERITA</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth-config.js"></script>
+  <script src="auth.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
